@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Outfit:wght@100;200;300;400;500;600&display=swap');
+
+:root {
+  --cg-bg: #F2F0E9;
+  --cg-surface: #FAF9F6;
+  --cg-text: #121212;
+  --cg-text-muted: #666666;
+  --cg-gold: #C5A021;
+  --cg-border: rgba(18, 18, 18, 0.08);
+  
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Outfit", sans-serif;
+  
+  --page-padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cg-bg);
+  color: var(--cg-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Scale */
+h1 { font-family: var(--font-serif); font-size: 3.5rem; font-weight: 300; line-height: 1.1; }
+h2 { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 400; line-height: 1.2; }
+h3 { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; }
+
+/* Global Navigation System */
+.cg-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2000;
+  transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  padding: 2rem var(--page-padding);
+}
+
+.cg-nav.nav-transparent {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cg-nav.nav-scrolled {
+  background: var(--cg-surface);
+  padding: 1.5rem var(--page-padding);
+  border-bottom: 1px solid var(--cg-border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.cg-nav-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2001;
+  pointer-events: none;
+}
+
+/* Typography Overrides for Life & Vitality */
+.text-gold { color: var(--cg-gold); transition: color 0.4s ease; }
+.text-gold:hover { filter: brightness(1.2); text-shadow: 0 0 20px rgba(197, 160, 33, 0.3); }
+
+/* Full-Bleed Containers */
+.full-bleed-container {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  position: relative;
+}
+
+.at-title-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 10vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+/* Grid System Adjustments */
+.cg-grid-wide {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+}
+
+/* Transitions */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}

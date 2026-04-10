@@ -4,8 +4,8 @@ import HomeHero from './components/HomeHero';
 import TrustBuilder from './components/TrustBuilder';
 import ModularGrid from './components/ModularGrid';
 import JournalSection from './components/JournalSection';
-import LuxuryFooter from '../GiellyGold/components/LuxuryFooter'; // Reusing and adjusting
-import ScrollManager from '../ModernGold3/components/ScrollManager';
+import LuxuryFooter from './components/LuxuryFooter';
+import ScrollManager from './utils/ScrollManager';
 import './CommercialGold.css';
 
 const CommercialGoldApp = () => {
